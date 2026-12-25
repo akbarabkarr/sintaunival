@@ -1,0 +1,23 @@
+# SINTA WEB - arahkan seluruh permintaan ke direktori public/
+# Gunakan berkas ini bila document root hosting berada di akar proyek.
+Options -Indexes
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Hindari penulisan ulang berulang bila URI sudah menuju /public/.
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Lindungi berkas sensitif bila ada yang lolos.
+<FilesMatch "^\.env">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

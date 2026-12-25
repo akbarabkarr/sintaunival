@@ -1,0 +1,12 @@
+/.env
+/.DS_Store
+Thumbs.db
+
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/framework/throttle/*
+!/storage/framework/throttle/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+
+*.log
